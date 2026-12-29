@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html>
 <head>
+        <!-- 字型：只載入 400 / 700，且不阻擋畫面顯示 -->
+    <link rel="preconnect" href="https://font.emtech.cc">
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin>
+    <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/400" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://font.emtech.cc/css/GenSenRoundedTW/700" media="print" onload="this.media='all'">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="icon" href="https://jimmymao330.github.io/favicon.ico" type="image/x-icon" />
+
     <title>正在重新導向 ...</title>
     <script>
         async function handleRedirect() {
-            const shortCode = window.location.pathname.slice(1);
+            const shortCode = window.location.pathname.split('/').filter(Boolean).pop();
             const apiUrl = 'https://script.google.com/macros/s/AKfycbzGivk0ZWI2l0LF0qfRT55fhg1e4SIenIgUVPcecRcH5feuErk3dX89i8hukutFlhZB/exec?code=' + shortCode;
 
             try {
