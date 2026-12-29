@@ -31,22 +31,31 @@
       return false;
     }
 
-    // 1. 先用快取立即跳轉（第二次以後幾乎零延遲）
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
-    const redirected = go(cached);
+    let done = false;
 
-    // 2. 背景抓最新 CSV，更新快取
-    fetch(CSV_URL, { cache: 'no-store' })
+    // 0.8 秒內沒拿到新資料，才退回用快取
+    const fallback = setTimeout(() => {
+      if (!done && cached[code]) { done = true; location.replace(cached[code]); }
+    }, 800);
+
+    fetch(CSV_URL + '&t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.text())
       .then(text => {
         const map = parseCSV(text);
         localStorage.setItem(CACHE_KEY, JSON.stringify(map));
-        if (!redirected && !go(map)) {
-          document.body.innerHTML = '<p>找不到網址 URL Not Found</p>';
-        }
+        if (done) return;
+        done = true;
+        clearTimeout(fallback);
+        if (map[code]) location.replace(map[code]);
+        else document.body.innerHTML = '<p>找不到網址 URL Not Found</p>';
       })
       .catch(() => {
-        if (!redirected) document.body.innerHTML = '<p>重新導向錯誤 Redirect Error</p>';
+        if (done) return;
+        done = true;
+        clearTimeout(fallback);
+        if (cached[code]) location.replace(cached[code]);
+        else document.body.innerHTML = '<p>重新導向錯誤 Redirect Error</p>';
       });
   </script>
 </head>
