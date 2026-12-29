@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>正在重新導向 ...</title>
+    <script>
+        async function handleRedirect() {
+            const shortCode = window.location.pathname.slice(1);
+            const apiUrl = 'https://script.google.com/macros/s/AKfycbzGivk0ZWI2l0LF0qfRT55fhg1e4SIenIgUVPcecRcH5feuErk3dX89i8hukutFlhZB/exec?code=' + shortCode;
+
+            try {
+                const response = await fetch(apiUrl);
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    window.location.href = result.message;
+                } else {
+                    document.body.innerHTML = '找不到網址 URL Not Found';
+                }
+            } catch (error) {
+                document.body.innerHTML = '重新導向錯誤 Redirect Error';
+            }
+        }
+
+        window.onload = handleRedirect;
+    </script>
+</head>
+<body>
+    Redirecting...
+</body>
+</html>
